@@ -1,0 +1,49 @@
+.container {
+  max-width: 1200px;
+}
+
+.table th {
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 0.85rem;
+}
+
+.btn-group {
+  white-space: nowrap;
+}
+
+.game-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.card-footer {
+  padding: 1rem;
+}
+
+.input-group-text {
+  background-color: #f8f9fa;
+}
+
+.pagination .page-link {
+  color: #0d6efd;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+

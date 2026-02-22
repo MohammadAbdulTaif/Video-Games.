@@ -1,0 +1,95 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow">
+        <div class="card-body">
+          <div class="text-center mb-4">
+            <img src="assets/newton-logo.svg" alt="Newton Connectivity Systems" class="mb-3" style="max-width: 200px;">
+            <h2 class="card-title">Register</h2>
+          </div>
+          
+          <div class="alert alert-danger" *ngIf="errorMessage" role="alert">
+            {{ errorMessage }}
+          </div>
+
+          <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="fullName" 
+                name="fullName"
+                [(ngModel)]="fullName" 
+                required
+                [disabled]="loading">
+            </div>
+
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="username" 
+                name="username"
+                [(ngModel)]="username" 
+                required
+                [disabled]="loading">
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                name="email"
+                [(ngModel)]="email" 
+                required
+                email
+                [disabled]="loading">
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                name="password"
+                [(ngModel)]="password" 
+                required
+                minlength="6"
+                [disabled]="loading">
+              <small class="form-text text-muted">At least 6 characters</small>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="confirmPassword" 
+                name="confirmPassword"
+                [(ngModel)]="confirmPassword" 
+                required
+                [disabled]="loading">
+            </div>
+
+            <button 
+              type="submit" 
+              class="btn btn-primary w-100 mb-3"
+              [disabled]="loading || !registerForm.form.valid">
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              {{ loading ? 'Registering...' : 'Register' }}
+            </button>
+
+            <div class="text-center">
+              <p class="mb-0">Already have an account? <a routerLink="/login" class="text-decoration-none">Login here</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
